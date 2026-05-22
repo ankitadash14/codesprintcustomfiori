@@ -1,0 +1,109 @@
+<Dialog
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:f="sap.ui.layout.form"
+    id="matchedFioriAppsDialog"
+    title="Audit Log"
+    type="Standard"
+    class="sapUiResponsiveMargin"
+    contentWidth="90%"
+    contentHeight="80%">
+        
+        <VBox class="sapUiSmallMarginBottom">
+            <HBox alignItems="Center" justifyContent="Start" class="sapUiMediumMarginBegin sapUiMediumMarginBottom">
+                <Label text="Select ProjectName:" design="Bold" class="sapUiMediumMarginEnd"/>
+                <Input id="projectNameInput" 
+                        showValueHelp="true"
+                        valueHelpRequest="onProjectNameValueHelpRequest"
+                        placeholder="Select Project Name" 
+                        value="" 
+                        width="300px"
+                        class="sapUiMediumMarginEnd"/>
+                <Button text="Go" press="getAuditLogData" class="sapUiMediumMarginEnd"/>
+                
+            </HBox>
+        </VBox>
+        <Table
+            id="matchedFioriAppsTable"
+            items="{localModel>/AuditLogData}"
+            alternateRowColors="true"           
+            sticky="ColumnHeaders">
+            
+            <headerToolbar>
+                <Toolbar>
+                    <Title text="Log Table"/>
+                    <ToolbarSpacer />
+                </Toolbar>
+            </headerToolbar>
+            
+            <columns>
+                <Column width="10%">
+                    <Text text="Project name"/>
+                </Column>
+                <Column width="10%">
+                    <Text text="Package"/>
+                </Column>
+                <Column width="15%">
+                    <Text text="Error Msg"/>
+                </Column>
+                <Column width="8%">
+                    <Text text="Priority"/>
+                </Column>
+                <Column width="8%">
+                    <Text text="TR No."/>
+                </Column>
+                <Column width="10%">
+                    <Text text="Object Name"/>
+                </Column>
+                <Column width="10%">
+                    <Text text="CreatedOn"/>
+                </Column>
+                <Column width="10%">
+                    <Text text="Createdby"/>
+                </Column>
+                <Column width="10%">
+                    <Text text="Changedby"/>
+                </Column>
+                <Column width="10%">
+                    <Text text="Changedon"/>
+                </Column>
+                <Column width="10%">
+                    <Text text="Changedat"/>
+                </Column>
+                 <Column width="10%">
+                    <Text text="System ID"/>
+                </Column>
+                 <Column width="10%">
+                    <Text text="Host Name"/>
+                </Column>
+                 <Column width="10%">
+                    <Text text="IP Address"/>
+                </Column>
+            </columns>
+            
+            <items>
+                <ColumnListItem>
+                    <Text text="{localModel>Project}"/>
+                    <Text text="{localModel>Packagename}"/>
+                    <Text text="{localModel>Message1}"/>
+                    <Text text="{localModel>Priority}"/>
+                    <Text text="{localModel>Transpreq}"/>
+                    <Text text="{localModel>ObjName}"/>
+                    <Text text="{localModel>CreatedOn}"/>
+                    <Text text="{localModel>CreatedBy}"/>
+                    <Text text="{localModel>ChangedBy}"/>
+                    <Text text="{localModel>ChangedOn}"/>
+                    <Text text="{localModel>ChangedAt}"/>
+                    <Text text="{localModel>Sysid}"/>
+                    <Text text="{localModel>Hostname}"/>
+                    <Text text="{localModel>Ipaddress}"/>
+                </ColumnListItem>
+            </items>
+            
+        </Table>
+        
+        <beginButton>
+            <Button text="Close" press="onCloseMatchedFioriAppsDialog"/>
+        </beginButton>
+        
+    </Dialog>

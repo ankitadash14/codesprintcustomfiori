@@ -1,0 +1,186 @@
+{
+	"ChartData": [
+		{
+			"Year": "2018",
+			"Assessment1": 120,
+			"Assessment2": 30,
+			"Assessment3": 80
+		},
+		{
+			"Year": "2019",
+			"Assessment1": 20,
+			"Assessment2": 100,
+			"Assessment3": 100
+		},
+		{
+			"Year": "2020",
+			"Assessment1": 80,
+			"Assessment2": 50,
+			"Assessment3": 180
+		},
+		{
+			"Year": "2021",
+			"Assessment1": 30,
+			"Assessment2": 60,
+			"Assessment3": 80
+		},
+		{
+			"Year": "2022",
+			"Assessment1": 110,
+			"Assessment2": 220,
+			"Assessment3": 330
+		}
+	],
+	"Application": [
+		{
+			"Name": "Standard Fiori App",
+			"Value": 340
+		},
+		{
+			"Name": "Custom App",
+			"Value": 450
+		},
+		{
+			"Name": "Extended Standard App",
+			"Value": 130
+		},
+		{
+			"Name": "Others",
+			"Value": 210
+		}
+	],
+	"databaseUsage": [
+		{
+			"Name": "Used",
+			"Value": 56.5
+		},
+		{
+			"Name": "Free",
+			"Value": 43.5
+		}
+	],
+	"applistData": [
+		{
+			"Module": "FI",
+			"FIORI_Digi": "Fiori",
+			"Technical_Name": "ZGT_sfAPPROVER",
+			"App_Name": "Intercompany Approval / Approve",
+			"App_Type": "UI5",
+			"Standard_Custom": "Standard"
+		},
+		{
+			"Module": "FI",
+			"FIORI_Digi": "Fiori",
+			"Technical_Name": "ZGT_INTR_REPORTds",
+			"App_Name": "Intercompany Report / Display",
+			"App_Type": "UI5",
+			"Standard_Custom": "Custom"
+		},
+		{
+			"Module": "FI",
+			"FIORI_Digi": "Fiori",
+			"Technical_Name": "ZGT_MdfsASS_APPR",
+			"App_Name": "Intercompany Mass Approval",
+			"App_Type": "UI5",
+			"Standard_Custom": "Custom"
+		},
+		{
+			"Module": "FI",
+			"FIORI_Digi": "Fiori",
+			"Technical_Name": "ZGT_OILfd_DBT",
+			"App_Name": "OIL Intercompany Debit Notes",
+			"App_Type": "UI5",
+			"Standard_Custom": "Standard"
+		},
+		{
+			"Module": "WM",
+			"FIORI_Digi": "Fiori",
+			"Technical_Name": "ZGTCA_BTOB_TRNF",
+			"App_Name": "Internal Warehouse Transfer",
+			"App_Type": "UI5",
+			"Standard_Custom": "Custom"
+		},
+		{
+			"Module": "MM",
+			"FIORI_Digi": "Fiori",
+			"Technical_Name": "ZGTCA_CRE_TOTR",
+			"App_Name": "Create TO from TR",
+			"App_Type": "CNTN Tcode",
+			"Standard_Custom": "Extension"
+		},
+		{
+			"Module": "MM",
+			"FIORI_Digi": "Fiori",
+			"Technical_Name": "ZGT_GLOBAL_GRN",
+			"App_Name": "GR/GI Process",
+			"App_Type": "UI5",
+			"Standard_Custom": "Standard"
+		},
+		{
+			"Module": "PP",
+			"FIORI_Digi": "Fiori",
+			"Technical_Name": "ZGTPPBSP_PPPRO",
+			"App_Name": "Production Process",
+			"App_Type": "UI5",
+			"Standard_Custom": "Custom"
+		},
+		{
+			"Module": "QM",
+			"FIORI_Digi": "Fiori",
+			"Technical_Name": "ZGT_QA32",
+			"App_Name": "Quality Lot - Inspection",
+			"App_Type": "UI5",
+			"Standard_Custom": "Custom"
+		},
+		{
+			"Module": "MM",
+			"FIORI_Digi": "Fiori",
+			"Technical_Name": "ZGTCA_MMPP_QRPR",
+			"App_Name": "QR Code Reprint",
+			"App_Type": "UI5",
+			"Standard_Custom": "Custom"
+		},
+		{
+			"Module": "MM",
+			"FIORI_Digi": "Fiori",
+			"Technical_Name": "ZGT_VN_WB",
+			"App_Name": "Weighbridge",
+			"App_Type": "UI5",
+			"Standard_Custom": "Custom"
+		},
+		{
+			"Module": "MM",
+			"FIORI_Digi": "Fiori",
+			"Technical_Name": "ZGT_DCT_WM_WBSD",
+			"App_Name": "Warehouse Bin & Stock Details",
+			"App_Type": "UI5",
+			"Standard_Custom": "Custom"
+		},
+		{
+			"Module": "MM",
+			"FIORI_Digi": "Fiori",
+			"Technical_Name": "ZGT_NG_MM_SEA",
+			"App_Name": "Sales Expenses Actuals Create",
+			"App_Type": "UI5",
+			"Standard_Custom": "Custom"
+		}
+	],
+	"reviewStatus": [
+		{
+			"Status": "Pending",
+			"Count": "21"
+		},
+		{
+			"Status": "Completed",
+			"Count": "20"
+		},
+		{
+			"Status": "In Review",
+			"Count": "19"
+		},
+		{
+			"Status": "Topic 4",
+			"Count": "18"
+		}
+	]
+}

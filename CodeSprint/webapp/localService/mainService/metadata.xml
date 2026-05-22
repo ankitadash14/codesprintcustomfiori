@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="1.0" xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx" xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" xmlns:sap="http://www.sap.com/Protocols/SAPData">
+    <edmx:DataServices m:DataServiceVersion="2.0">
+        <Schema Namespace="MSDS.CODE_SPRINT_APPLICATION_SRV" xml:lang="en" sap:schema-version="1" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+            <EntityType Name="Cshead" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="SystId"/>
+                </Key>
+                <Property Name="SystId" Type="Edm.String" Nullable="false" MaxLength="8" sap:unicode="false" sap:label="SystId" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Total_pack" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="Total Packages" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Loc" Type="Edm.String" Nullable="false" MaxLength="20" sap:unicode="false" sap:label="Loc" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Issues" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="Issues" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Scan_Duration" Type="Edm.String" Nullable="false" MaxLength="20" sap:unicode="false" sap:label="Scan_Duration" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <NavigationProperty Name="TotalappNav" Relationship="MSDS.CODE_SPRINT_APPLICATION_SRV.CsheadtotappAss" FromRole="FromRole_CsheadtotappAss" ToRole="ToRole_CsheadtotappAss"/>
+            </EntityType>
+            <EntityType Name="TotalApp" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="SystId"/>
+                </Key>
+                <Property Name="SystId" Type="Edm.String" Nullable="false" MaxLength="8" sap:unicode="false" sap:label="SystId" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <Association Name="CsheadtotappAss" sap:content-version="1">
+                <End Type="MSDS.CODE_SPRINT_APPLICATION_SRV.Cshead" Multiplicity="1" Role="FromRole_CsheadtotappAss"/>
+                <End Type="MSDS.CODE_SPRINT_APPLICATION_SRV.TotalApp" Multiplicity="*" Role="ToRole_CsheadtotappAss"/>
+            </Association>
+            <EntityContainer Name="MSDS_CODE_SPRINT_APPLICATION_SRV_Entities" m:IsDefaultEntityContainer="true" sap:supported-formats="atom json xlsx">
+                <EntitySet Name="CsheadSet" EntityType="MSDS.CODE_SPRINT_APPLICATION_SRV.Cshead" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="TotalAppSet" EntityType="MSDS.CODE_SPRINT_APPLICATION_SRV.TotalApp" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <AssociationSet Name="CsheadtotappAssSet" Association="MSDS.CODE_SPRINT_APPLICATION_SRV.CsheadtotappAss" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="CsheadSet" Role="FromRole_CsheadtotappAss"/>
+                    <End EntitySet="TotalAppSet" Role="ToRole_CsheadtotappAss"/>
+                </AssociationSet>
+            </EntityContainer>
+            <Annotation Term="Core.SchemaVersion" String="1.0.0" xmlns="http://docs.oasis-open.org/odata/ns/edm"/>
+            <atom:link rel="self" href="/sap/opu/odata/msds/ZCODE_SPRINT_APPLN_SRV/$metadata" xmlns:atom="http://www.w3.org/2005/Atom"/>
+            <atom:link rel="latest-version" href="/sap/opu/odata/msds/ZCODE_SPRINT_APPLN_SRV/$metadata" xmlns:atom="http://www.w3.org/2005/Atom"/>
+        </Schema>
+    </edmx:DataServices>
+</edmx:Edmx>

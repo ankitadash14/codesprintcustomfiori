@@ -1,0 +1,41 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:grid="sap.ui.table" xmlns:f="sap.ui.layout.form">
+	<Dialog contentWidth="100%" contentHeight="70%" class="newTableClass" title="{i18n>Configuration}">
+		<f:SimpleForm layout="ResponsiveGridLayout" editable="true" labelSpanXL="4" labelSpanL="4" labelSpanM="4" labelSpanS="12"
+			adjustLabelSpan="false" emptySpanXL="4" emptySpanL="4" emptySpanM="4" emptySpanS="0" columnsXL="1" columnsL="1" columnsM="1"
+			singleContainerFullSize="false">
+			<f:content>
+				
+				<Label text="Module"/>
+				<Input showValueHelp="true"></Input>
+				<Label text="Select Object Types"/>
+				<Select></Select>
+				<Label text="Module"/>
+				<DatePicker value="" valueFormat="yyyy-MM-dd"
+						displayFormat="dd-MM-yyyy" enabled="true" ></DatePicker>
+				
+				
+
+				
+				
+            <Label text="From System" class="sapUiTinyMarginBottom"/>
+            <Select forceSelection="false" placeholder="Choose System...">
+                <core:Item key="sys1" text="ECC Production" />
+                <core:Item key="sys2" text="ECC Quality" />
+                <core:Item key="sys3" text="ECC Development" />
+            </Select>
+       
+
+       
+			</f:content>
+		</f:SimpleForm>
+		<!-- <ScrollContainer height='100%' horizontal="true" vertical="true">
+			<content >
+				
+			</content>
+		</ScrollContainer> -->
+		<buttons>
+			<Button press="onCloseappfragment" text="{i18n>Submit}" type="Accept"/>
+			<Button press="onCloseappfragment" text="{i18n>Cancel}" type="Reject"/>
+		</buttons>
+	</Dialog>
+</core:FragmentDefinition>

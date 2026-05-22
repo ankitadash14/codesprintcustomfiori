@@ -1,0 +1,91 @@
+<Dialog
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:f="sap.ui.layout.form"
+    id="matchedFioriAppsDialog"
+    title="Matched Standard Fiori Applications"
+    type="Standard"
+    class="sapUiResponsiveMargin"
+    contentWidth="90%"
+    contentHeight="80%">
+        
+        <VBox class="sapUiSmallMarginBottom">
+            <HBox alignItems="Center" class="sapUiSmallMarginBottom">
+                <Text text="Similarity Threshold:" font="Medium" design="Bold" class="sapUiTinyMarginEnd"/>
+                <Slider
+                    id="similaritySlider"
+                    min="0"
+                    max="100"
+                    value="60"
+                    width="300px"
+                    liveChange="onSimilaritySliderChange"
+                    showAdvancedTooltip="true"
+                    showHandleTooltip="true"
+                />
+                <Text text="{= ${localModel>/similarityThreshold} ? ${localModel>/similarityThreshold} + '%' : '60%' }" class="sapUiTinyMarginBegin"/>
+            </HBox>
+        </VBox>
+        <Table
+            id="matchedFioriAppsTable"
+            items="{localModel>/relevantStdApps}"
+            alternateRowColors="true"
+            selectionMode="MultiSelect"
+            sticky="ColumnHeaders">
+            
+            <headerToolbar>
+                <Toolbar>
+                    <Title text="Matched Applications ({= ${localModel>/relevantStdApps}.length })"/>
+                    <ToolbarSpacer />
+                </Toolbar>
+            </headerToolbar>
+            
+            <columns>
+                <Column width="12%">
+                    <Text text="Module"/>
+                </Column>
+                <Column width="12%">
+                    <Text text="Transaction Code"/>
+                </Column>
+                <Column width="15%">
+                    <Text text="App Name"/>
+                </Column>
+                <Column width="12%">
+                    <Text text="Fiori App ID"/>
+                </Column>
+                <Column width="20%">
+                    <Text text="Fiori App Name"/>
+                </Column>
+                <Column width="12%">
+                    <Text text="Similarity %"/>
+                </Column>
+                <Column width="17%">
+                    <Text text="App Launcher Title"/>
+                </Column>
+            </columns>
+            
+            <items>
+                <ColumnListItem>
+                    <Text text="{localModel>Module}"/>
+                    <Text text="{localModel>TechName}"/>
+                    <Text text="{localModel>AppName}"/>
+                    <Text
+                        text="{localModel>FioriAppId}"/>
+                      
+                    <Text text="{localModel>FioriAppName}"/>
+                    <ProgressIndicator
+                        percentValue="{localModel>SimilarityPercent}"
+                        displayValue="{localModel>SimilarityPercent}%"
+                        state="{= ${localModel>SimilarityPercent} >= 75 ? 'Success' : ${localModel>SimilarityPercent} >= 50 ? 'Warning' : 'Error' }"
+                        showValue="true"
+                        class="sapUiSmallMarginEnd"/>
+                    <Text text="{localModel>AppLauncherTitle}"/>
+                </ColumnListItem>
+            </items>
+            
+        </Table>
+        
+        <beginButton>
+            <Button text="Close" press="onCloseMatchedFioriAppsDialog"/>
+        </beginButton>
+        
+    </Dialog>

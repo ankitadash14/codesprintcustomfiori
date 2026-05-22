@@ -1,0 +1,87 @@
+<mvc:View controllerName="com.mindsprint.codesprint.controller.Remedation"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:l="sap.ui.layout"
+    xmlns:core="sap.ui.core">
+    <Page showHeader="true" class="dashboardPage" showNavButton="true" navButtonPress="OnNavBackPress">
+        <content>
+            <VBox class="dashboardContainer sapUiMediumMargin">         
+                <HBox alignItems="Center" justifyContent="SpaceBetween" class="sapUiSmallMarginBottom">
+                    <HBox alignItems="Center">
+                        <core:Icon src="sap-icon://target-group" size="2rem" color="white" class="sapUiTinyMarginEnd" />
+                        <Title text="Target View - Remediation Timeline" titleStyle="H2" class="whiteText" />
+                    </HBox>
+                    <HBox class="dateDisplayContainer" alignItems="Center">
+                        <core:Icon src="sap-icon://appointment-2" color="white" class="sapUiTinyMarginEnd" />
+                        <Text text="{localModel>/SelectedTargetDate} (System: {localModel>/RemediationTimelineModel/SystId})" class="whiteText dateText" />
+                    </HBox>
+                </HBox>
+ 
+                <l:Grid containerQuery="true" defaultSpan="XL3 L3 M6 S12">
+                    <VBox class="metricCard">
+                        <HBox alignItems="Center"><core:Icon src="sap-icon://future" class="sapUiTinyMarginEnd" color="white"/><Text text="Estimated Days" class="whiteText"/></HBox>
+                            <Title text="{localModel>/RemediationTimelineModel/EstmtDays}" titleStyle="H1" class="whiteText" />
+                            <Text text="Total project duration" class="subText" />
+                    </VBox>
+                    <VBox class="metricCard">
+                        <HBox alignItems="Center"><core:Icon src="sap-icon://line-chart" class="sapUiTinyMarginEnd" color="white"/><Text text="Current Progress" class="whiteText"/></HBox>
+                            <Title text="{localModel>/RemediationTimelineModel/CurrProg}%" titleStyle="H1" class="whiteText" />
+                            <Text text="{localModel>/BusinessProgressModel/0/OverallResolved} Resolved" class="subText" />
+                    </VBox>
+
+
+
+                    <VBox class="metricCard">
+                        <HBox alignItems="Center"><core:Icon src="sap-icon://pulse" class="sapUiTinyMarginEnd" color="white"/>
+                        <Text text="Remaining Effort" class="whiteText"/></HBox>
+                            <Title text="{localModel>/RemediationTimelineModel/RemainEff}" titleStyle="H1" class="whiteText" />
+                            <Text text="Days to completion" class="subText" />
+                    </VBox>
+                    <VBox class="metricCard">
+                        <HBox alignItems="Center"><core:Icon src="sap-icon://group" class="sapUiTinyMarginEnd" color="white"/><Text text="Team Size" class="whiteText"/></HBox>
+                            <Title text="{localModel>/RemediationTimelineModel/TeamSize}" titleStyle="H1" class="whiteText" />
+                            <Text text="Developers assigned" class="subText" />
+                    </VBox>
+                </l:Grid>
+ 
+                <VBox class="metricCard wideCard sapUiSmallMarginTopBottom">
+                    <HBox justifyContent="SpaceBetween">
+                        <Text text="Overall Remediation Progress" class="whiteText" />
+                            <Text text="{localModel>/RemediationTimelineModel/OverallRemProg}%" class="whiteText" design="Bold" />
+                    </HBox>
+                        <ProgressIndicator
+                            percentValue="{localModel>/RemediationTimelineModel/OverallRemProg}"
+                           
+                            showValue="true"
+                            state="Success"
+                            class="largeProgress" />
+<!--displayValue="{localModel>/RemediationTimelineModel/CurrProg}"-->
+                    <HBox justifyContent="SpaceBetween">
+                        <Text text="Started" class="subText" />
+                        <Text text="On Track" class="whiteText" design="Bold" />
+                        <Text text="Target: {localModel>/SelectedTargetDate}" class="subText" />
+                    </HBox>
+                </VBox>
+ 
+                <l:Grid containerQuery="true" defaultSpan="XL4 L4 M4 S12">
+                    <VBox class="metricCard">
+                        <Text text="Daily Velocity" class="whiteText" />
+                            <Title text="{localModel>/RemediationTimelineModel/Dailyvelo}" titleStyle="H1" class="whiteText" />
+                            <Text text="Issues/day" class="subText" />
+                    </VBox>
+                    <VBox class="metricCard">
+                        <Text text="Auto-fix Rate" class="whiteText" />
+                            <Title text="{localModel>/RemediationTimelineModel/Autofixrate}%" titleStyle="H1" class="whiteText" />
+                            <Text text="Automation efficiency" class="subText" />
+                    </VBox>
+                    <VBox class="metricCard">
+                        <Text text="Risk Level" class="whiteText" />
+                            <Title text="{localModel>/RemediationTimelineModel/Risklevel}" titleStyle="H1" class="riskMedium" />
+                            <Text text="Based on complexity" class="subText" />
+                    </VBox>
+                </l:Grid>
+ 
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>

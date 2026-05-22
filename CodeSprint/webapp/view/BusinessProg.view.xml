@@ -1,0 +1,76 @@
+<mvc:View controllerName="com.mindsprint.codesprint.controller.BusinessProg" xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m" xmlns:core="sap.ui.core"
+	xmlns:l="sap.ui.layout" xmlns:f="sap.f">
+	<Page title="Code Sprint" showNavButton="true" navButtonPress="onNavBack">
+		<content>
+			<HBox >
+				<core:Icon src="sap-icon://building" width="2rem" height="2rem" class="sapUiTinyMarginBegin"/>
+				<Title text="Line of Business Progress" level="H4" class="sapUiTinyMarginTop"/>
+			</HBox>
+			<!-- =================== CARD GRID =================== -->
+			<f:GridContainer containerQuery="true" class="sapUiSmallMargin" items="{localModel>/BusinessProgressModel}">
+				<f:layout>
+					<f:GridContainerSettings columnSize="5rem" rowSize="1rem" gap="1rem"/>
+				</f:layout>
+				<f:items>
+					<f:Card width="100%" class="sapUiTinyMargin">
+						<!-- VALID layoutData -->
+						<f:layoutData>
+							<f:GridContainerItemLayoutData columns="3" minRows="7"/>
+						</f:layoutData>
+						<f:content>
+							<VBox class="sapUiSmallMargin" width="100%">
+								<!-- Header -->
+								<HBox justifyContent="SpaceBetween" alignItems="Center">
+									<Title text="{localModel>Module}" level="H4"/>
+									<ObjectStatus text="{localModel>Status}" />
+								</HBox>
+								<!-- Progress -->
+								<!--<Text text="Progress "/>-->
+								<ProgressIndicator class="purpleBoldProgress sapUiSmallMarginTop" percentValue="{localModel>ProgressRate}" displayValue="{localModel>ProgressRate}"/>
+								<!-- Metrics -->
+								<VBox class="sapUiTinyMarginTop">
+									<HBox justifyContent="SpaceBetween">
+										<Text text="Resolved"/>
+										<ObjectNumber number="{localModel>Resolved}"/>
+									</HBox>
+									<!--<HBox justifyContent="SpaceBetween">
+										<Text text="In Progress"/>
+										<ObjectNumber number="{localModel>InProgress}"/>
+									</HBox>-->
+									<HBox justifyContent="SpaceBetween">
+										<Text text="Pending"/>
+										<ObjectNumber number="{localModel>Pending}"/>
+									</HBox>
+									<HBox justifyContent="SpaceBetween" class="sapUiTinyMarginTop">
+										<Title text="Total" level="H6"/>
+										<ObjectNumber number="{localModel>Total}" emphasized="true"/>
+									</HBox>
+								</VBox>
+							</VBox>
+						</f:content>
+					</f:Card>
+				</f:items>
+			</f:GridContainer>
+			<!-- =================== SUMMARY SECTION =================== -->
+			<HBox class="summaryBar" justifyContent="SpaceAround" alignItems="Center" width="100%">
+				<VBox class="summaryItem">
+					<Text text="Avg Progress" class="summaryLabel"/>
+					<Text text="{localModel>/BusinessProgressModel/0/AvgProg}%" class="summaryValue"/>
+				</VBox>
+				<VBox class="summaryItem">
+					<Text text="Resolved" class="summaryLabel"/>
+					<Text text="{localModel>/BusinessProgressModel/0/OverallResolved}" class="summaryValue resolved"/>
+				</VBox>
+				<!--<VBox class="summaryItem">
+					<Text text="In Progress" class="summaryLabel"/>
+					<Text text="{localModel>/BusinessProgressModel/0/OverallInProgress}" class="summaryValue inProgress"/>
+				</VBox>-->
+				<VBox class="summaryItem">
+					<Text text="Pending" class="summaryLabel"/>
+					<Text text="{localModel>/BusinessProgressModel/0/OverallPending}" class="summaryValue pending"/>
+				</VBox>
+			</HBox>
+		</content>
+	</Page>
+</mvc:View>
+

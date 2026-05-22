@@ -1,0 +1,44 @@
+<core:FragmentDefinition
+    xmlns:m="sap.m"
+    xmlns:core="sap.ui.core">
+    <m:Dialog id="scanDialog" title="System Analysis" contentWidth="600px">
+        <m:content>
+            <m:VBox class="sapUiMediumMargin">
+                <m:HBox alignItems="Center" justifyContent="SpaceBetween">
+                    <m:HBox alignItems="Center">
+                        <m:Avatar src="sap-icon://flash-tech" displaySize="S" class="sapUiTinyMarginEnd" backgroundColor="Accent6" />
+                        <m:VBox>
+                            <m:Title text="CodeSprint" level="H2" />
+                            <m:Text text="Accelerate your ECC to S/4HANA conversion journey" />
+                        </m:VBox>
+                    </m:HBox>
+                    <m:Button 
+                        text="{demoModel>/status}" 
+                        type="Emphasized" 
+                        icon="{demoModel>/icon}" 
+                        enabled="{demoModel>/isFinished}"
+                        press=".onScanCompletedPress" />
+                </m:HBox>
+
+                <m:VBox class="sapUiMediumMarginTop">
+                    <m:HBox justifyContent="SpaceBetween" class="sapUiTinyMarginBottom">
+                        <m:Label text="Scanning Progress" />
+                        <m:Label text="{demoModel>/progress}%" design="Bold" />
+                    </m:HBox>
+                    <m:ProgressIndicator
+                        percentValue="{demoModel>/progress}"
+                        displayValue=" "
+                        showValue="false"
+                        state="{= ${demoModel>/progress} === 100 ? 'Success' : 'Information' }" />
+                    
+                    <m:Text 
+                        text="{= ${demoModel>/progress} === 100 ? 'Analysis finished successfully.' : 'Analyzing custom code objects and dependencies...' }" 
+                        class="sapUiTinyMarginTop" />
+                </m:VBox>
+            </m:VBox>
+        </m:content>
+        <m:beginButton>
+            <m:Button text="Close" press=".onCloseDialog" />
+        </m:beginButton>
+    </m:Dialog>
+</core:FragmentDefinition>

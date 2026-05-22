@@ -1,0 +1,224 @@
+<mvc:View
+    controllerName="com.mindsprint.codesprint.controller.ApplicationList"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    displayBlock="true">
+
+    <Page
+        id="ApplicationListPage"
+        title="Applications List"
+        showNavButton="true"
+        navButtonPress="onNavBackToDashboard" 
+        >
+
+        <!-- ═══════════════════════════════════════════
+             PAGE HEADER CONTENT  –  Search + Toolbar
+        ════════════════════════════════════════════ -->
+         <headerContent>
+            <!-- Right-most header button -->
+             <Button
+                id="relevantstdFioriBtn"
+                text="Relevent Standard Fiori Apps"
+                icon="sap-icon://sys-help"
+               
+                press="getRelevantStandardFioriApps"/>
+            <Button
+                id="exportBtn"
+                text="Export to Excel"
+                icon="sap-icon://excel-attachment"
+                type="Emphasized"
+                press=".onExportPress"/>
+        </headerContent>
+ 
+        <!-- ═══════════════════════════════════════════
+             SUB-HEADER TOOLBAR  –  Search + Filter + Sort
+        ════════════════════════════════════════════ -->
+        <subHeader>
+            <Toolbar id="tableToolbar">
+                <!-- Live Search -->
+                <SearchField
+                    id="searchField"
+                    placeholder="Search by Tech Name Or App Name..."
+                    width="40%"
+                    liveChange=".onSearchLiveChange"
+                    search=".onSearch"/>
+ 
+                <ToolbarSpacer/>
+ 
+                <!-- Filter Button -->
+             <!--   <Button
+                    id="filterBtn"
+                    text="Filter"
+                    icon="sap-icon://filter"
+                    type="Transparent"
+                    press=".onFilterPress"/>-->
+ 
+                <!-- Sort Button -->
+             <!--   <Button
+                    id="sortBtn"
+                    text="Sort"
+                    icon="sap-icon://sort"
+                    type="Transparent"
+                    press=".onSortPress"/>-->
+ 
+                <!-- Active Filters Info -->
+                <Label
+                    id="filterInfoLabel"
+                    text=""
+                    visible="false"
+                    design="Bold"/>
+            </Toolbar>
+        </subHeader>
+ 
+        <!-- ═══════════════════════════════════════════
+             MAIN CONTENT  –  Responsive Table
+        ════════════════════════════════════════════ -->
+        <content>
+            <Table
+                id="matchedAppsTable"
+                items="{localModel>/TotalAppModel}"
+                mode="SingleSelectMaster"
+                growing="true"
+                growingThreshold="20"
+                growingScrollToLoad="true"
+                sticky="ColumnHeaders,HeaderToolbar"
+                noDataText="No matched applications found."
+                selectionChange=".onRowSelect">
+ 
+                <!-- Table header toolbar with item count -->
+                <headerToolbar>
+                    <OverflowToolbar>
+                        <Title
+                            id="tableTitle"
+                            text="Applications List"
+                            level="H3"/>
+                        <ToolbarSpacer/>
+                        <!-- Column Personalisation -->
+                        <!--<Button
+                            icon="sap-icon://action-settings"
+                            tooltip="Column Settings"
+                            type="Transparent"
+                            press=".onColumnSettingsPress"/>-->
+                    </OverflowToolbar>
+                </headerToolbar>
+ 
+                <!-- ── COLUMNS ── -->
+                <columns>
+                    <!-- Tech Name – sortable -->
+                    <Column
+                        id="colTechName"
+                        width="20%"
+                        hAlign="Begin"
+                        sortIndicator="{= ${localModel>/sortColumn} === 'TechName' ? ${localModel>/sortOrder} : 'None' }">
+                        <header>
+                            <Button
+                                text="Tech Name"
+                                type="Transparent"
+                                icon="sap-icon://sort"
+                                iconFirst="false"
+                                press=".onColumnSort">
+                                <customData>
+                                    <core:CustomData key="column" value="TechName"/>
+                                </customData>
+                            </Button>
+                        </header>
+                    </Column>
+ 
+                    <!-- App Name (OData) – sortable -->
+                    <Column
+                        id="colModuleName"
+                        width="20%"
+                        hAlign="Center">
+                        <header>
+                            <Button
+                                text="Module"
+                                type="Transparent"
+                                icon="sap-icon://sort"
+                                iconFirst="false"
+                                press=".onColumnSort">
+                                <customData>
+                                    <core:CustomData key="column" value="Module"/>
+                                </customData>
+                            </Button>
+                        </header>
+                    </Column>
+ 
+                    <!-- Fiori App ID – sortable -->
+                    <Column
+                        id="colAppName"
+                        width="20%"
+                        hAlign="Begin">
+                        <header>
+                            <Button
+                                text="App Name"
+                                type="Transparent"
+                                icon="sap-icon://sort"
+                                iconFirst="false"
+                                press=".onColumnSort">
+                                <customData>
+                                    <core:CustomData key="column" value="AppName"/>
+                                </customData>
+                            </Button>
+                        </header>
+                    </Column>
+ 
+                    <!-- Fiori App Name – sortable -->
+                    <Column
+                        id="colApptype"
+                        width="20%"
+                        hAlign="Center">
+                        <header>
+                            <Button
+                                text="App Type"
+                                type="Transparent"
+                               >
+                                <customData>
+                                    <core:CustomData key="column" value="AppType"/>
+                                </customData>
+                            </Button>
+                        </header>
+                    </Column>
+ 
+                    <!-- Similarity % – sortable + colored -->
+                    <Column
+                        id="colStandardCustom"
+                        width="20%"
+                        hAlign="Center">
+                        <header>
+                            <Button
+                                text="Standard/Custom"
+                                type="Transparent"
+                               >
+                                <customData>
+                                    <core:CustomData key="column" value="StandardCustom"/>
+                                </customData>
+                            </Button>
+                        </header>
+                    </Column>
+                </columns>
+ 
+                <!-- ── ROWS (ColumnListItem) ── -->
+                <items>
+                    <ColumnListItem>
+                        <cells>
+                            <Text text="{localModel>TechName}" wrapping="false"/>
+                            <Text text="{localModel>Module}"  wrapping="false"/>
+                            <Text
+                                text="{localModel>AppName}"
+                                />
+                            <Text text="{localModel>Apptyp}" wrapping="false"/>
+ 
+                            <!-- Stdcustom badge with color state -->
+                            <Text
+                                text="{localModel>Stdcustom}"/>
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+        </content>
+ 
+    </Page>
+ 
+ 
+</mvc:View>

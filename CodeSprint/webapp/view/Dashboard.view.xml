@@ -1,0 +1,402 @@
+<mvc:View controllerName="com.mindsprint.codesprint.controller.Dashboard" xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m"
+	xmlns:layout="sap.ui.layout" xmlns:core="sap.ui.core" xmlns:viz="sap.viz.ui5.controls" xmlns:viz.data="sap.viz.ui5.data"
+	xmlns:viz.feeds="sap.viz.ui5.controls.common.feeds" xmlns:commons="sap.suite.ui.commons">
+	<Page showNavButton="true" 
+    navButtonPress="onNavBackToMain" showHeader="true" class="dashboardViewPage" >
+		<content>
+			<layout:BlockLayout id="BlockLayout1332" background="Dashboard">
+				<layout:BlockLayoutRow accentCells="Accent1" class="secondBlockLayout">
+					<layout:BlockLayoutCell>
+						<FlexBox alignItems="Start" justifyContent="SpaceBetween">
+							
+							<VBox>
+								<HBox>
+								 <Image 
+                                    src="https://images.ctfassets.net/uwkplyxdi6z8/1MqHFJi4I98ekoPzWtegoV/248fb0a4a944cbaaec3db58b544cf5a1/image.png" 
+                                    width="40px" 
+                                    height="auto" 
+                                    class="sapUiTinyMarginEnd mindsprintLogo"
+                                    alt="Mindsprint Logo"/>
+								
+								<Title text="{i18n>CodeSprint}"  titleStyle="H3" class="sapUiTinyMarginTop sapUiSmallMarginBegin" />
+								</HBox>
+								<Text
+									text="{i18n>CodeSprintSubtitle}"
+									class="sapUiSmallMarginBegin sapUiLargeText sapUiTitleBold"/>
+									
+									
+							</VBox>
+							<HBox>
+							
+       
+								<Button text="Audit Log"  class="sapUiTinyMarginBegin" 	press="onOpenAuditLogDialog"/>
+								
+								<!--<Button text="{i18n>exportExcel}" icon="sap-icon://excel-attachment" class="sapUiTinyMarginBegin" 	press="onPress"/>
+								<Button text="{i18n>emailReport}" icon="sap-icon://email" class="sapUiTinyMarginBegin sapUiTinyMarginEnd" press="onEmailReportPress"/>-->
+								</HBox>
+						</FlexBox>
+					</layout:BlockLayoutCell>
+				</layout:BlockLayoutRow>
+			</layout:BlockLayout>
+
+<!-- phthon test code-->
+			
+
+			<VBox class="sapUiTinyMargin">
+
+<!-- Package , Issue found, scan duration-->
+
+				<layout:BlockLayout background="Dashboard">
+					<layout:BlockLayoutRow accentCells="Accent1" class="chartCard1">
+						<layout:BlockLayoutCell class="chartCard">
+							<VBox alignItems="Center" justifyContent="Center" class="sapUiSmallMargin">
+								<HBox alignItems="Center" justifyContent="SpaceBetween" width="100%">
+									<VBox>
+										<Text text="{i18n>totalPackages}"/>
+										<Title text="{localModel>/DashboardData/Total_pack}" level="H1"/>
+									</VBox>
+									<core:Icon src="sap-icon://product" size="3rem" color="blue"/>
+								</HBox>
+							</VBox>
+						</layout:BlockLayoutCell>
+						<layout:BlockLayoutCell class="chartCard">
+							<VBox alignItems="Center" justifyContent="Center" class="sapUiSmallMargin">
+								<HBox alignItems="Center" justifyContent="SpaceBetween" width="100%">
+									<VBox>
+										<Text text="{i18n>linesOfCode}"/>
+										<Title text="{localModel>/DashboardData/Loc}" level="H1"/>
+									</VBox>
+									<core:Icon src="sap-icon://document-text" size="3rem" color="green"/>
+								</HBox>
+							</VBox>
+						</layout:BlockLayoutCell>
+						<layout:BlockLayoutCell class="chartCard">
+							<VBox alignItems="Center" justifyContent="Center" class="sapUiSmallMargin">
+								<HBox alignItems="Center" justifyContent="SpaceBetween" width="100%">
+									<VBox>
+										<Text text="{i18n>issuesFound}"/>
+										<Title text="{localModel>/DashboardData/Issues}" level="H1"/>
+									</VBox>
+									<core:Icon src="sap-icon://warning" size="3rem" color="red"/>
+								</HBox>
+							</VBox>
+						</layout:BlockLayoutCell>
+						<layout:BlockLayoutCell class="chartCard">
+							<VBox alignItems="Center" justifyContent="Center" class="sapUiSmallMargin">
+								<HBox alignItems="Center" justifyContent="SpaceBetween" width="100%">
+									<VBox>
+										<Text text="{i18n>scanDuration}"/>
+										<Title text="{localModel>/DashboardData/Scan_Duration}" level="H1"/>
+									</VBox>
+									<core:Icon src="sap-icon://history" size="3rem" color="#E69A17"/>
+								</HBox>
+							</VBox>
+						</layout:BlockLayoutCell>
+					</layout:BlockLayoutRow>
+				</layout:BlockLayout>
+
+
+<!-- application details  -->
+				<layout:BlockLayout  background="Dashboard">
+					<layout:BlockLayoutRow accentCells="Accent1" class="secondBlockLayout">
+						<layout:BlockLayoutCell>
+							<FlexBox alignItems="Start" justifyContent="SpaceBetween">
+								<HBox>
+								<core:Icon src="sap-icon://simulate" class="size3 sapUiSmallMargin" color="#E69A17"/>
+								<Title text="{i18n>totalApplications}" class="sapUiSmallMargin"/>
+								</HBox>
+								<Button text="{i18n>view}" press="OnApplist" type="Transparent" class="size3 sapUiSmallMarginTop"/>
+							</FlexBox>
+						</layout:BlockLayoutCell>
+
+<!-- line of business progress -->
+
+						<layout:BlockLayoutCell>
+							<FlexBox alignItems="Start" justifyContent="SpaceBetween">
+								<HBox>
+									<core:Icon src="sap-icon://in-progress" class="size3 sapUiSmallMargin" color="#E69A17"/>
+								<Title text="{i18n>businessProgress}" class="size3 sapUiSmallMargin"/>
+								</HBox>
+								<Button text="{i18n>view}" press="onBusinessProgress" type="Transparent"  class="size3 sapUiSmallMarginTop"/>
+							</FlexBox>
+						</layout:BlockLayoutCell>
+
+<!-- remidiation cell -->						
+						<layout:BlockLayoutCell>
+							<FlexBox alignItems="Start" justifyContent="SpaceBetween">
+								<HBox>
+									<core:Icon src="sap-icon://performance" class="size3 sapUiSmallMargin" color="green"/>
+								<Title text="{i18n>remediationTimeline}" class="size3 sapUiSmallMargin"/>
+								</HBox>
+								<Button text="{i18n>view}" press="onRemedationPress" type="Transparent" class="size3 sapUiSmallMarginTop"/>
+							</FlexBox>
+						</layout:BlockLayoutCell>
+					</layout:BlockLayoutRow>
+				</layout:BlockLayout>
+				
+
+
+
+<!-- P1 P2 P3 Priority details -->
+				<layout:BlockLayout background="Dashboard">
+					<layout:BlockLayoutRow accentCells="Accent1" class="secondBlockLayout">
+						<!-- priorityBar -->
+						<layout:BlockLayoutCell width="1" class="blockLayoutCellBorder">
+							<VBox class="priorityCard">
+								<Text text="{i18n>priorityBreakdown}" class="priorityHeader"/>
+								<List items="{localModel>/PriorityData}" class="priorityList" showSeparators="None">
+									<CustomListItem>
+										<FlexBox alignItems="Start" justifyContent="SpaceBetween" class="priorityRow {cssClass}">
+											<HBox>
+												<core:Icon src="sap-icon://circle-task" size="0.75rem" color="{localModel>iconColor}"/>
+												<Text text="{localModel>level}" class="priorityText sapUiTinyMarginBegin"/>
+											</HBox>
+											<ToolbarSpacer/>
+											<!-- Count -->
+											<Text text="{localModel>count}" class="priorityCount "/>
+										</FlexBox>
+									</CustomListItem>
+								</List>
+							</VBox>
+						</layout:BlockLayoutCell>
+
+
+
+
+
+<!-- Remediation Strategy -->
+						<layout:BlockLayoutCell width="1">
+							<VBox class="sapUiSmallMargin">
+								<HBox alignItems="Center" class="sapUiTinyMarginBottom">
+									<core:Icon src="sap-icon://accept" size="1.5rem" color="Accent8" class="sapUiTinyMarginEnd"/>
+									<Title text="{i18n>remediationStrategy}" level="H5"/>
+								</HBox>
+								<VBox class="sapUiSmallMarginTop">
+									<HBox alignItems="Center" justifyContent="SpaceBetween" class="cBottom">
+										<HBox alignItems="Center">
+											<core:Icon src="sap-icon://circle-task" size="0.75rem" color="Accent8" class="sapUiTinyMarginEnd"/>
+											<Text text="{i18n>automaticRemediation}"/>
+										</HBox>
+										<Title text="{localModel>/RemstrtgyData/AutomatRem}" level="H4"/>
+									</HBox>
+									<HBox alignItems="Center" justifyContent="SpaceBetween" class="sapUiMediumMarginBottom">
+										<HBox alignItems="Center">
+											<core:Icon src="sap-icon://circle-task" size="0.75rem" color="Accent1" class="sapUiTinyMarginEnd"/>
+											<Text text="{i18n>manualRemediation}"/>
+										</HBox>
+										<Title text="{localModel>/RemstrtgyData/ManualRem}" level="H4"/>
+									</HBox>
+									<VBox>
+										<HBox alignItems="Center" justifyContent="SpaceBetween" class="sapUiTinyMarginBottom">
+											<Text text="{i18n>autoFixCoverage}"/>
+											<Text text="{localModel>/RemstrtgyData/AutofixCov}"/>
+										</HBox>
+										<ProgressIndicator percentValue="{localModel>/RemstrtgyData/AutofixCov}" displayValue="{localModel>/RemstrtgyData/AutofixCov}" state="Success" width="100%"/>
+									</VBox>
+								</VBox>
+							</VBox>
+						</layout:BlockLayoutCell>
+
+
+<!-- priority chart -->
+					<layout:BlockLayoutCell width="1">
+							<viz:VizFrame  vizProperties="{ title: {text : 'Priority', visible : true},
+															plotArea: {
+															dataPointStyle: {
+																rules: [
+																	{
+																		dataContext: { Priority: 'High Priority' },
+																		properties: { color: '#BB0000' },
+																		displayName: 'P1'
+																	},
+																	{
+																		dataContext: { Priority: 'Medium Priority' },
+																		properties: { color: '#E9730C' },
+																		displayName: 'P2'
+																	},
+																	{
+																		dataContext: { Priority: 'Low Priority' },
+																		properties: { color: '#188918' },
+																		displayName: 'P3'
+																	}
+																]
+															}
+															}
+															}" height="400px" width="100%"
+								uiConfig="{applicationSet:'fiori'}" vizType="column">
+								<viz:dataset>
+									<viz.data:FlattenedDataset xmlns:viz.data="sap.viz.ui5.data" data="{localModel>/PriorityData}">
+										<viz.data:dimensions>
+											<viz.data:DimensionDefinition name="Priority" value="{localModel>level}"/>
+										</viz.data:dimensions>
+										<viz.data:measures>
+											<viz.data:MeasureDefinition name="Count" value="{localModel>count}"/>
+										</viz.data:measures>
+									</viz.data:FlattenedDataset>
+								</viz:dataset>
+									<viz:feeds>
+                    <viz.feeds:FeedItem uid="valueAxis" type="Measure" values="Count" />
+                    <viz.feeds:FeedItem uid="categoryAxis" type="Dimension" values="Priority" />
+                </viz:feeds>
+
+							</viz:VizFrame>
+						</layout:BlockLayoutCell>
+						
+<!-- chart for business progress model reolved and inprogress issue -->		
+    </layout:BlockLayoutRow>
+                </layout:BlockLayout>
+                <layout:BlockLayout background="Dashboard">
+                    <layout:BlockLayoutRow accentCells="Accent1" class="secondBlockLayout">
+
+
+
+					<layout:BlockLayoutCell width="2" class="blockLayoutCellBorder">
+    <commons:ChartContainer id="chartContainer12" showLegend="true" showZoom="false" visible="true" showFullScreen="true"
+            showPersonalization="false" autoAdjustHeight="false" showLegendButton="false" personalizationPress="attachPersonalizationPress"
+            contentChange="attachContentChange" title="{i18n>LineofBusinessProgress}">
+            <commons:toolbar>
+                <OverflowToolbar>
+                    <ToolbarSpacer/>
+                    <Button id="clearFilterForTopAgencyId" type="Emphasized" icon="sap-icon://clear-filter" visible="false" press="handleClearFilterPress"/>
+                    <commons:ChartContainerToolbarPlaceholder></commons:ChartContainerToolbarPlaceholder>
+                </OverflowToolbar>
+            </commons:toolbar>
+            <commons:customIcons>
+                <core:Icon src="sap-icon://download" press="onExportPress"></core:Icon>
+            </commons:customIcons>
+            <commons:content>
+                <commons:ChartContainerContent icon="sap-icon://vertical-bar-chart">
+                    <commons:content>
+                        <viz:VizFrame id="idVizFrame3" vizProperties="{ title: {text : 'Line of Business Progress', visible : false}, plotArea: { colorPalette: ['#5899DA', '#19A979', '#945ECF'] }}" uiConfig="{applicationSet:'fiori'}"
+                            height='22rem' width="100%" vizType='stacked_column'>
+                            <viz:dataset>
+                                <viz.data:FlattenedDataset data="{localModel>/BusinessProgressModel}">
+                                    <viz.data:dimensions>
+                                        <viz.data:DimensionDefinition name="Module" value="{localModel>Module}"/>
+                                    </viz.data:dimensions>
+
+                                    <viz.data:measures>
+                                        <viz.data:MeasureDefinition name="Resolved" value="{localModel>Resolved}"/>
+                                    </viz.data:measures>
+
+                                    <!-- INPROGRESS: Commented out for now, re-enable when needed
+                                    <viz.data:measures>
+                                        <viz.data:MeasureDefinition name="InProgress" value="{localModel>InProgress}"/>
+                                    </viz.data:measures>
+                                    -->
+
+                                    <viz.data:measures>
+                                        <viz.data:MeasureDefinition name="Pending" value="{localModel>Pending}"/>
+                                    </viz.data:measures>
+
+                                </viz.data:FlattenedDataset>
+                            </viz:dataset>
+                            <viz:feeds>
+                                <!-- INPROGRESS: Removed "InProgress" from values below, restore when re-enabling -->
+                                <viz.feeds:FeedItem id='valueAxisFeed1' uid="valueAxis" type="Measure" values="Resolved,Pending"/>
+                                <viz.feeds:FeedItem uid="categoryAxis" type="Dimension" values="Module"/>
+                            </viz:feeds>
+                        </viz:VizFrame>
+                    </commons:content>
+                </commons:ChartContainerContent>
+            </commons:content>
+        </commons:ChartContainer>
+</layout:BlockLayoutCell>
+					
+                        
+                        <!--<layout:BlockLayoutCell width="2" class="blockLayoutCellBorder">
+                        <commons:ChartContainer id="chartContainer12" showLegend="true" showZoom="false" visible="true" showFullScreen="true"
+                                showPersonalization="false" autoAdjustHeight="false" showLegendButton="false" personalizationPress="attachPersonalizationPress"
+                                contentChange="attachContentChange" title="{i18n>LineofBusinessProgress}">
+                                <commons:toolbar>
+                                    <OverflowToolbar>
+                                        <ToolbarSpacer/>
+                                        <Button id="clearFilterForTopAgencyId" type="Emphasized" icon="sap-icon://clear-filter" visible="false" press="handleClearFilterPress"/>
+                                        <commons:ChartContainerToolbarPlaceholder></commons:ChartContainerToolbarPlaceholder>
+                                    </OverflowToolbar>
+                                </commons:toolbar>
+                                <commons:customIcons>
+                                    <core:Icon src="sap-icon://download" press="onExportPress"></core:Icon>
+                                </commons:customIcons>
+                                <commons:content>
+                        <commons:ChartContainerContent icon="sap-icon://vertical-bar-chart">
+                                        <commons:content>
+                            <viz:VizFrame id="idVizFrame3" vizProperties="{ title: {text : 'Line of Business Progress', visible : false}, plotArea: { colorPalette: ['#5899DA', '#19A979', '#945ECF'] }}" uiConfig="{applicationSet:'fiori'}"
+                                height='22rem' width="100%" vizType='stacked_column'>
+                                <viz:dataset>
+                                    <viz.data:FlattenedDataset data="{localModel>/BusinessProgressModel}">
+                                        <viz.data:dimensions>
+                                            <viz.data:DimensionDefinition name="Module" value="{localModel>Module}"/>
+                                        </viz.data:dimensions>
+                                        
+										<viz.data:measures>
+											<viz.data:MeasureDefinition name="Resolved" value="{localModel>Resolved}"/>
+										</viz.data:measures>
+										<viz.data:measures>
+                                            <viz.data:MeasureDefinition name="InProgress" value="{localModel>InProgress}"/>
+                                        </viz.data:measures>
+										 <viz.data:measures>
+                                            <viz.data:MeasureDefinition name="Pending" value="{localModel>Pending}"/>
+                                        </viz.data:measures>
+                                    </viz.data:FlattenedDataset>
+                                </viz:dataset>
+                                <viz:feeds>
+                                    <viz.feeds:FeedItem id='valueAxisFeed1' uid="valueAxis" type="Measure" values="Resolved,InProgress,Pending"/>
+                                    <viz.feeds:FeedItem uid="categoryAxis" type="Dimension" values="Module"/>
+                                </viz:feeds>
+                            </viz:VizFrame>
+                            </commons:content>
+                                    </commons:ChartContainerContent>
+                                </commons:content>
+                            </commons:ChartContainer>
+                        </layout:BlockLayoutCell>-->
+				
+<!-- total application chart -->		
+	
+
+						<layout:BlockLayoutCell width="2" class="blockLayoutCellBorder">
+						<commons:ChartContainer id="chartContainer123" showLegend="false" showZoom="false" visible="true" showFullScreen="true"
+								showPersonalization="false" autoAdjustHeight="false" showLegendButton="false" personalizationPress="attachPersonalizationPress"
+								contentChange="attachContentChange" title="{i18n>totalApplications}">
+								<commons:toolbar>
+									<OverflowToolbar>
+										<ToolbarSpacer/>
+										<Button id="clearF" type="Emphasized" icon="sap-icon://clear-filter" visible="false" press="handleClearFilterPress"/>
+										<commons:ChartContainerToolbarPlaceholder></commons:ChartContainerToolbarPlaceholder>
+									</OverflowToolbar>
+								</commons:toolbar>
+								<commons:customIcons>
+									<core:Icon src="sap-icon://download" press="onExportPress"></core:Icon>
+								</commons:customIcons>
+								<commons:content>
+									<commons:ChartContainerContent icon="sap-icon://vertical-bar-chart" title="Column Chart">
+										<commons:content>
+						
+							<viz:VizFrame id="idVizFrame2" vizProperties="{ title: {text : 'totalApplications', visible : false}}" uiConfig="{applicationSet:'fiori'}"
+								height='22rem' width="100%" vizType='bar'>
+								<viz:dataset>
+									<viz.data:FlattenedDataset data="{localModel>/TotalAppCountData}">
+										<viz.data:dimensions>
+											<viz.data:DimensionDefinition name="Name" value="{localModel>Name}"/>
+										</viz.data:dimensions>
+										<viz.data:measures>
+											<viz.data:MeasureDefinition name="Value" value="{localModel>Value}"/>
+										</viz.data:measures>
+									</viz.data:FlattenedDataset>
+								</viz:dataset>
+								<viz:feeds>
+									<viz.feeds:FeedItem id='valueAxisFeed' uid="valueAxis" type="Measure" values="Value"/>
+									<viz.feeds:FeedItem uid="categoryAxis" type="Dimension" values="Name"/>
+								</viz:feeds>
+							</viz:VizFrame>
+								</commons:content>
+									</commons:ChartContainerContent>
+								</commons:content>
+							</commons:ChartContainer>
+						</layout:BlockLayoutCell>					
+					</layout:BlockLayoutRow>
+				</layout:BlockLayout>
+			</VBox>
+		</content>
+	</Page>
+</mvc:View>

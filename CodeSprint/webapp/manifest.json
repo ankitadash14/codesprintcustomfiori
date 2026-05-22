@@ -1,0 +1,192 @@
+{
+  "_version": "1.76.0",
+  "sap.app": {
+    "id": "com.mindsprint.codesprint",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.20.0",
+      "toolsId": "dd8450a0-b4e0-4583-b654-6fd148c4aca7"
+    },
+    "dataSources": {
+      "mainService": {
+        "uri": "/sap/opu/odata/msds/ZCODE_SPRINT_APPLN_SRV/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "localUri": "localService/mainService/metadata.xml",
+          "odataVersion": "2.0"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": false,
+    "dependencies": {
+      "minUI5Version": "1.143.2",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "com.mindsprint.codesprint.i18n.i18n"
+        }
+      },
+
+      "localModel" : {
+        "type": "sap.ui.model.json.JSONModel",
+        "uri": "model/data.json" 
+      },
+      
+      "myLocalModel": {
+        "type": "sap.ui.model.json.JSONModel",
+        "settings": {},
+        "uri": "model/LocalModel.json",
+        "preload": false
+      },
+      "BusinessProgModel": {
+        "type": "sap.ui.model.json.JSONModel",
+        "settings": {},
+        "uri": "model/BusinessProgress.json",
+        "preload": false
+      },
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {}
+      }
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "controlAggregation": "pages",
+        "controlId": "app",
+        "transition": "slide",
+        "type": "View",
+        "viewType": "XML",
+        "path": "com.mindsprint.codesprint.view",
+        "async": true,
+        "viewPath": "com.mindsprint.codesprint.view"
+      },
+      "routes": [
+        {
+          "name": "RouteMain",
+          "pattern": ":?query:",
+          "target": [
+            "TargetMain"
+          ]
+        },
+        {
+          "pattern": "Dashboard",
+          "name": "Dashboard",
+          "target": [
+            "Dashboard"
+          ]
+        },
+        {
+          "pattern": "ApplicationList",
+          "name": "ApplicationList",
+          "target": [
+            "ApplicationList"
+          ]
+        },
+        {
+          "pattern": "BusinessProg",
+          "name": "BusinessProg",
+          "target": [
+            "BusinessProg"
+          ]
+        },
+        {
+          "pattern": "Remedation",
+          "name": "Remedation",
+          "target": [
+            "Remedation"
+          ]
+        },
+        {
+          "pattern": "MergeComplete",
+          "name": "MergeComplete",
+          "target": [
+            "MergeComplete"
+          ]
+        }
+      ],
+      "targets": {
+        "TargetMain": {
+          "id": "Main",
+          "name": "Main"
+        },
+        "Dashboard": {
+          "viewName": "Dashboard",
+          "viewId": "Dashboard",
+          "viewLevel": 2
+        },
+         "ApplicationList": {
+          "viewName": "ApplicationList",
+          "viewId": "ApplicationList",
+          "viewLevel": 3
+        },
+        "BusinessProg": {
+          "viewName": "BusinessProg",
+          "viewId": "BusinessProg",
+          "viewLevel": 3
+        },
+        "Remedation": {
+          "viewName": "Remedation",
+          "viewId": "Remedation",
+          "viewLevel": 3
+        },
+        "MergeComplete": {
+          "viewName": "MergeComplete",
+          "viewId": "MergeComplete",
+          "viewLevel": 3
+        }
+      }
+    },
+    "rootView": {
+      "viewName": "com.mindsprint.codesprint.view.App",
+      "type": "XML",
+      "id": "App",
+      "async": true
+    }
+  }
+}

@@ -1,0 +1,309 @@
+<mvc:View controllerName="com.mindsprint.codesprint.controller.MergeComplete" xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m"
+	xmlns:layout="sap.ui.layout" xmlns:core="sap.ui.core" xmlns:viz="sap.viz.ui5.controls" xmlns:viz.data="sap.viz.ui5.data"
+	xmlns:viz.feeds="sap.viz.ui5.controls.common.feeds" xmlns:commons="sap.suite.ui.commons">
+	<Page showHeader="false" class="dashboardViewPage">
+		<content>
+        	<FlexBox alignItems="Start" justifyContent="SpaceBetween" class="sapUiSmallMargin">
+							<VBox>
+								<Title text="{i18n>mergeCompleteTitle}" level="H3" class="sapUiTinyMarginTop sapUiSmallMarginBegin"/>
+								<Text class="sapUiSmallMarginBegin sapUiLargeText sapUiTitleBold" text="{i18n>mergeSuccessMessage}"/>
+							</VBox>
+							<VBox class="sapUiSmallMarginEnd">
+                            <Text text="{i18n>totalTime}"/>
+                            <ObjectNumber number="28.35" unit="sec" emphasized="true" />							
+							</VBox>
+						</FlexBox>
+
+                       
+			<layout:BlockLayout background="Dashboard">
+				<layout:BlockLayoutRow accentCells="Accent1" class="secondBlockLayout">
+					<layout:BlockLayoutCell>
+						<FlexBox alignItems="Start" justifyContent="SpaceBetween" >
+							<VBox>
+								<Title text="{i18n>migrationQualityScore}" level="H3"/>
+								<Text
+									class="sapUiLargeText sapUiTitleBold"
+									text="{i18n>migrationQualityDesc}"/>
+									</VBox>                         
+                            <ObjectNumber number="98.5" unit="%" emphasized="true" state="Success"/>							
+							
+						</FlexBox>
+                        
+					</layout:BlockLayoutCell>
+				</layout:BlockLayoutRow>
+			</layout:BlockLayout>
+
+
+
+			<VBox class="sapUiTinyMargin">
+				<layout:BlockLayout  background="Dashboard">
+					<layout:BlockLayoutRow accentCells="Accent1" class="chartCard1">
+						<layout:BlockLayoutCell class="chartCard">
+							<VBox alignItems="Center" justifyContent="Center">
+							<core:Icon src="sap-icon://direction-arrows" size="1.5rem" color="blue"/>
+                            <Title text="3.2M" level="H2"/>
+                            <Text text="{i18n>linesMerged}"/>
+            				</VBox>
+						</layout:BlockLayoutCell>
+						<layout:BlockLayoutCell class="chartCard">
+							<VBox alignItems="Center" justifyContent="Center">
+							<core:Icon src="sap-icon://documents" size="1.5rem" color="pink"/>
+                            <Title text="11,690" level="H2"/>
+                           <Text text="{i18n>objectsProcessed}"/>
+            				</VBox>
+						</layout:BlockLayoutCell>
+						<layout:BlockLayoutCell class="chartCard">
+							<VBox alignItems="Center" justifyContent="Center">
+							<core:Icon src="sap-icon://product" size="1.5rem" color="orange"/>
+                             <Title text="147" level="H2"/>
+                            <Text text="{i18n>odataServices}"/>
+            				</VBox>
+						</layout:BlockLayoutCell>
+						<layout:BlockLayoutCell class="chartCard">
+							<VBox alignItems="Center" justifyContent="Center">
+							<core:Icon src="sap-icon://present" size="1.5rem" color="green"/>
+                             <Title text="28m 34s" level="H2"/>
+                           <Text text="{i18n>processingTime}"/>
+            				</VBox>
+						</layout:BlockLayoutCell>
+					</layout:BlockLayoutRow>
+				</layout:BlockLayout>
+				
+				<!-- Bottom Row with Priority and Remediation -->
+				<layout:BlockLayout background="Dashboard">
+					<layout:BlockLayoutRow accentCells="Accent1" class="secondBlockLayout">
+						<!-- priorityBar -->
+						<layout:BlockLayoutCell width="2" class="blockLayoutCellBorder">
+							<VBox class="priorityCard">
+							<HBox>
+							<core:Icon src="sap-icon://trend-up" size="1.5rem" color="blue"/>
+								<Text text="{i18n>mergeStatistics}" class="priorityHeader sapUiSmallMarginBegin" />
+							</HBox>
+							
+								<List  class="priorityList" showSeparators="None">
+									<CustomListItem>
+										<FlexBox alignItems="Start" justifyContent="SpaceBetween" class="priorityRow {cssClass}">
+											<HBox>
+											
+												<Text text="{i18n>totalCodeLines}" class="priorityText sapUiTinyMarginBegin"/>
+											</HBox>
+											<ToolbarSpacer/>
+											<!-- Count -->
+											<ObjectNumber number="332298" state="None"/>
+											
+										</FlexBox>
+										<FlexBox alignItems="Start" justifyContent="SpaceBetween" class="priorityRow {cssClass}">
+											<HBox>
+											
+												<Text text="{i18n>successfullyMerged}" class="priorityText sapUiTinyMarginBegin"/>
+											</HBox>
+											<ToolbarSpacer/>
+											<!-- Count -->
+											<ObjectNumber number="98.5" unit="%" state="Success"/>
+											
+										</FlexBox>
+										<FlexBox alignItems="Start" justifyContent="SpaceBetween" class="priorityRow {cssClass}">
+											<HBox>
+											
+												<Text text="{i18n>autoResolved}" class="priorityText sapUiTinyMarginBegin"/>
+											</HBox>
+											<ToolbarSpacer/>
+											<!-- Count -->
+											<ObjectNumber number="47222" state="Information"/>
+											
+										</FlexBox>
+										<FlexBox alignItems="Start" justifyContent="SpaceBetween" class="priorityRow {cssClass}">
+											<HBox>
+											
+												<Text text="{i18n>conflicts}" class="priorityText sapUiTinyMarginBegin"/>
+											</HBox>
+											<ToolbarSpacer/>
+											<!-- Count -->
+											<ObjectNumber number="0" state="None"/>
+											
+										</FlexBox>
+									</CustomListItem>
+								</List>
+							</VBox>
+						</layout:BlockLayoutCell>
+						<!-- Remediation Strategy -->
+							<layout:BlockLayoutCell width="2" class="blockLayoutCellBorder">
+							<VBox class="priorityCard">
+							<HBox>
+							<core:Icon src="sap-icon://trend-up" size="1.5rem" color="green"/>
+								<Text text="Performance Gains" class="priorityHeader sapUiSmallMarginBegin" />
+							</HBox>
+							
+								<List  class="priorityList" showSeparators="None">
+									<CustomListItem>
+										<FlexBox alignItems="Start" justifyContent="SpaceBetween" class="priorityRow {cssClass}">
+											<HBox>
+											
+												<Text text="{i18n>codeOptimization}" class="priorityText sapUiTinyMarginBegin"/>
+											</HBox>
+											<ToolbarSpacer/>
+											<!-- Count -->
+											<ObjectNumber number="12%" state="Information"/>
+											
+										</FlexBox>
+										<FlexBox alignItems="Start" justifyContent="SpaceBetween" class="priorityRow {cssClass}">
+											<HBox>
+											
+												<Text text="{i18n>speedImprovement}" class="priorityText sapUiTinyMarginBegin"/>
+											</HBox>
+											<ToolbarSpacer/>
+											<!-- Count -->
+											<ObjectNumber number="+34" unit="%" state="Success"/>
+											
+										</FlexBox>
+										<FlexBox alignItems="Start" justifyContent="SpaceBetween" class="priorityRow {cssClass}">
+											<HBox>
+											
+												<Text text="{i18n>memoryUsage}" class="priorityText sapUiTinyMarginBegin"/>
+											</HBox>
+											<ToolbarSpacer/>
+											<!-- Count -->
+											<ObjectNumber number="-18%"/>
+											
+										</FlexBox>
+										<FlexBox alignItems="Start" justifyContent="SpaceBetween" class="priorityRow {cssClass}">
+											<HBox>
+											
+												<Text text="{i18n>processingRate}" class="priorityText sapUiTinyMarginBegin"/>
+											</HBox>
+											<ToolbarSpacer/>
+											<!-- Count -->
+											<ObjectNumber number="6,741 obj/Min" state="None"/>
+											
+										</FlexBox>
+									</CustomListItem>
+								</List>
+							</VBox>
+						</layout:BlockLayoutCell>
+
+					
+						
+
+						
+
+					</layout:BlockLayoutRow>
+				</layout:BlockLayout>
+				
+
+
+				<layout:BlockLayout background="Dashboard">
+					<layout:BlockLayoutRow accentCells="Accent1" class="secondBlockLayout">
+						<!-- priorityBar -->
+						<layout:BlockLayoutCell width="2" class="blockLayoutCellBorder">
+							<VBox class="priorityCard">
+							<HBox>
+							<core:Icon src="sap-icon://receipt" size="1.5rem" color="orange"/>
+								<Text text="{i18n>COMPONENT_BREAKDOWN}" class="priorityHeader sapUiSmallMarginBegin" />
+							</HBox>
+							<VBox class="sapUiSmallMargin" width="100%">
+								<!-- Header -->
+								<HBox justifyContent="SpaceBetween" alignItems="Center">
+									<Title text="{BusinessProgModel>name}" level="H4"/>
+									<ObjectStatus text="{BusinessProgModel>priority}" />
+								</HBox>
+								<!-- Progress -->
+								<VBox>
+								<Text text="{i18n>ABAP_PROGRAM}"/>
+								<ProgressIndicator class="purpleBoldProgress" percentValue="60" displayValue="8234"/>
+							
+								</VBox>
+
+								<VBox>
+								<Text text="{i18n>DATABASE_TABLES}"/>
+								<ProgressIndicator class="purpleBoldProgress" percentValue="40" displayValue="3456" />
+							
+								</VBox>
+								<VBox>
+								<Text text="{i18n>FUNCTION_MODULES}"/>
+								<ProgressIndicator class="purpleBoldProgress" percentValue="40" displayValue="1823" />
+							
+								</VBox>
+								<VBox>
+								<Text text="{i18n>ODATA_SERVICES}"/>
+								<ProgressIndicator class="purpleBoldProgress" percentValue="147" displayValue="147"/>
+							
+								</VBox>
+								<VBox>
+								<Text text="{i18n>UI5_APPLICATIONS}"/>
+								<ProgressIndicator class="purpleBoldProgress" percentValue="42" displayValue="42" />
+							
+								</VBox>
+									<!-- Metrics -->
+								
+							</VBox>
+							</VBox>
+						</layout:BlockLayoutCell>
+						<!-- Remediation Strategy -->
+							<layout:BlockLayoutCell width="2" class="blockLayoutCellBorder">
+							<VBox class="priorityCard">
+							<HBox>
+							<core:Icon src="sap-icon://database" size="1.5rem" color="pink"/>
+								<Text text="{i18n>ODATA_SERVICES}" class="priorityHeader sapUiSmallMarginBegin" />
+							</HBox>
+							<HBox alignItems="Center" justifyContent="SpaceBetween" class="sapUiTinyMargin">
+							<VBox class="sapUiTinyMargin">
+							<Text text="{i18n>TOTAL_SERVICES}"/>
+							<Title text="147"/>
+							</VBox>
+							<VBox class="sapUiTinyMargin">
+							<Text text="{i18n>API_ENDPOINTS}"/>
+							<Title text="1,823"/>
+							</VBox>
+							</HBox>
+								<List  class="priorityList" showSeparators="None">
+									<CustomListItem>
+										<FlexBox alignItems="Start" justifyContent="SpaceBetween" class="priorityRow {cssClass}">
+											<HBox>
+											
+												<Text text="{i18n>MIGRATED}" class="priorityText sapUiTinyMarginBegin"/>
+											</HBox>
+											<ToolbarSpacer/>
+											<!-- Count -->
+											<ObjectNumber number="100%" state="Success"/>
+											
+										</FlexBox>
+										<FlexBox alignItems="Start" justifyContent="SpaceBetween" class="priorityRow {cssClass}">
+											<HBox>
+											
+												<Text text="{i18n>OPTIMIZED}" class="priorityText sapUiTinyMarginBegin"/>
+											</HBox>
+											<ToolbarSpacer/>
+											<!-- Count -->
+											<ObjectNumber number="84" unit="%" state="Information"/>
+											
+										</FlexBox>
+										<FlexBox alignItems="Start" justifyContent="SpaceBetween" class="priorityRow {cssClass}">
+											<HBox>
+											
+												<Text text="{i18n>ENHANCED}" class="priorityText sapUiTinyMarginBegin"/>
+											</HBox>
+											<ToolbarSpacer/>
+											<!-- Count -->
+											<ObjectNumber number="67%"/>
+											
+										</FlexBox>
+										<FlexBox alignItems="Start" justifyContent="SpaceBetween" class="priorityRow {cssClass}">
+											<HBox>
+											
+												<Text text="{i18n>RESPONSE_TIME}" class="priorityText sapUiTinyMarginBegin"/>
+											</HBox>
+											<ToolbarSpacer/>
+											<!-- Count -->
+											<ObjectNumber number="-28ms" state="None"/>
+											
+										</FlexBox>
+									</CustomListItem>
+								</List>
+							</VBox>
+						</layout:BlockLayoutCell>
+					</layout:BlockLayoutRow>
+				</layout:BlockLayout>
+			</VBox>
+		</content>
+	</Page>
+</mvc:View>

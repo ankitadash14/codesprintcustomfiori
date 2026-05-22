@@ -1,0 +1,427 @@
+.featureCard {
+    background: #f8f9ff;
+    width: 280px;
+    height: 180px;
+    margin: 1rem;
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    border-top: 4px solid transparent;
+}
+
+.purpleBorder { border-top-color: #6a1b9a; }
+.orangeBorder { border-top-color: #e65100; }
+.greenBorder  { border-top-color: #2e7d32; }
+
+/* Customizing the Emphasized button to match purple brand */
+.sapMBtnEmphasized {
+    background-color: #7c4dff !important;
+    border-color: #7c4dff !important;
+}
+
+.dashboardViewPage{
+background-color: #e2eaee !important;
+    border-color: #e2eaee !important;
+
+}
+
+.objectNumberClass span{
+	font-size: 25px !important;
+}
+
+/* Card Container */
+.priorityCard {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 16px;
+   /* width: 350px;*/
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+/* Header */
+.priorityHeader {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+/* List cleanup */
+.priorityList {
+    background: transparent;
+}
+
+/* Row styling */
+.priorityRow {
+    height: 48px;
+    align-items: center;
+    margin-bottom: 8px;
+    border-radius: 8px;
+    background: #f7f7f7;
+    padding-right: 12px;
+}
+
+/* Left color bar */
+.priorityBar {
+    /*width: 6px;*/
+    height: 100%;
+    border-radius: 8px 0 0 8px;
+    margin-right: 12px;
+}
+
+/* Priority text */
+.priorityText {
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* Count */
+.priorityCount {
+    font-size: 16px;
+    font-weight: 700;
+}
+
+/* ===== Colors ===== */
+.high .priorityBar {
+    background: #d32f2f;
+}
+.high .priorityCount {
+    color: #d32f2f;
+}
+
+.medium .priorityBar {
+    background: #f57c00;
+}
+.medium .priorityCount {
+    color: #f57c00;
+}
+
+.low .priorityBar {
+    background: #fbc02d;
+}
+.low .priorityCount {
+    color: #fbc02d;
+}
+
+
+
+.purpleBoldProgress .sapMPIVal {
+    color: purple !important;
+    font-weight: bold !important;
+}
+ 
+/* Text outside the progress bar (displayValue) */
+.purpleBoldProgress .sapMPIText {
+    color: purple !important;
+    font-weight: bold !important;
+}
+ .summaryBar {
+     margin-top: 1rem !important;
+     padding: 1rem 2rem;
+     background-color: #f7f9fb;
+     border-radius: 0.75rem;
+}
+.summaryItem {
+    text-align: center;
+    min-width: 150px;
+}
+.summaryLabel {
+    font-size: 0.85rem;
+    color: #6a6d70;
+}
+.summaryValue {
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+.summaryValue.resolved {
+    color: #107e3e;
+}
+.summaryValue.inProgress {
+    color: #0a6ed1;
+}
+.summaryValue.pending {
+    color: #bb0000;
+}
+
+
+/* Background and Container */
+.dashboardPage {
+    background: linear-gradient(135deg, #8E2DE2 0%, #4A00E0 100%) !important;
+}
+ 
+/* Semi-transparent Glassmorphism Cards */
+.metricCard {
+    background: rgba(255, 255, 255, 0.12) !important;
+    border-radius: 12px !important;
+    padding: 1.5rem !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
+}
+ 
+/* Text Colors */
+.whiteText { color: #ffffff !important; }
+.subText { color: rgba(255, 255, 255, 0.7) !important; }
+.riskMedium { color: #FFEA00 !important; } /* Yellow for Risk Level */
+ 
+/* Progress Indicator Customization */
+.largeProgress .sapMPIBar {
+    background-color: #00E676 !important; /* Green bar */
+}
+.largeProgress .sapMPIText {
+    color: #ffffff !important;
+    font-weight: bold;
+}
+ 
+/* Ghost Button Styling */
+.targetDateBtn {
+    background: rgba(255, 255, 255, 0.15) !important;
+    border: 1px solid rgba(255, 255, 255, 0.3) !important;
+}
+.targetDateBtn .sapMBtnContent, .targetDateBtn .sapMBtnIcon {
+    color: white !important;
+}
+/* Container for the date to make it look like a pill/button */
+.dateDisplayContainer {
+    background: rgba(255, 255, 255, 0.2) !important; /* Semi-transparent background */
+    padding: 8px 16px;
+    border-radius: 8px; /* Slightly rounded edges */
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+ 
+.dateText {
+    font-weight: 500;
+    font-size: 0.9rem;
+}
+ 
+/* Ensure header alignment */
+.sapUiSmallMarginBottom {
+    margin-bottom: 1.5rem !important;
+}
+
+
+
+
+/* =====================================================
+   StartRemediationDialog.css
+   Drop this file into your webapp/css/ folder and
+   reference it in your manifest.json under
+   "sap.ui5" > "resources" > "css"
+   ===================================================== */
+
+/* =====================================================
+   StartRemediationDialog.css - Purple Theme
+   ===================================================== */
+
+/* ── 1. DIALOG SHELL ─────────────────────────────── */
+.remediationDialog.sapMDialog {
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.18);
+    border: none;
+}
+
+/* ── 2. HEADER — Purple background ─────────────────── */
+.remediationDialogHeader.sapMIBar {
+    background-color: #6b46c1 !important;
+    border-bottom: none !important;
+    height: 52px;
+    border-radius: 12px 12px 0 0;
+}
+
+/* Header title text → white */
+.remediationDialogHeader .sapMTitle {
+    color: #ffffff !important;
+}
+
+/* Header icon → white */
+.remediationDialogHeader .sapUiIcon {
+    color: #ffffff !important;
+}
+
+/* Close button in Header (X) */
+.remediationCloseBtn.sapMBtn .sapMBtnInner {
+    background: rgba(255, 255, 255, 0.15) !important;
+    border: none !important;
+    border-radius: 50% !important;
+}
+.remediationCloseBtn.sapMBtn .sapMBtnIcon {
+    color: #ffffff !important;
+}
+.remediationCloseBtn.sapMBtn:hover .sapMBtnInner {
+    background: rgba(255, 255, 255, 0.28) !important;
+}
+
+/* ── 3. DIALOG BODY ──────────────────────────────── */
+.remediationDialog .sapMDialogScrollCont {
+    padding: 0 !important;
+}
+
+/* ── 4. SLIDER — Purple theme ────────────────────── */
+.remediationDialog .sapMSliderProgress {
+    background-color: #6b46c1 !important;           /* Purple track */
+}
+
+.remediationDialog .sapMSliderHandle {
+    border-color: #6b46c1 !important;
+    background-color: #ffffff !important;
+}
+
+.remediationDialog .sapMSliderHandle:hover {
+    border-color: #5539a3 !important;
+    box-shadow: 0 0 0 3px rgba(107, 70, 193, 0.25) !important;
+}
+
+.remediationDialog .sapMSliderTooltipWrapper .sapMSliderTooltip {
+    background-color: #6b46c1 !important;
+    color: #ffffff !important;
+    border-radius: 6px;
+    border: none;
+    font-weight: 600;
+}
+
+/* ── 5. DEV COUNT BADGE — Purple ─────────────────── */
+.remediationDevBadge.sapMText {
+    min-width: 48px;
+    height: 48px;
+    background-color: #6b46c1 !important;
+    color: #ffffff !important;
+    font-size: 18px !important;
+    font-weight: 700;
+    border-radius: 10px;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    padding: 0 12px;
+    transition: transform 0.12s ease, background-color 0.15s ease;
+    line-height: 1;
+}
+
+.remediationDevBadge.sapMText.pulse {
+    transform: scale(1.18);
+    background-color: #5539a3 !important;
+}
+
+/* ── 6. DATE PICKERS & COMBOBOX ──────────────────── */
+.remediationDialog .sapMDP,
+.remediationDialog .sapMComboBox {
+    border-radius: 6px;
+}
+
+.remediationDialog .sapMInputBaseInner:focus {
+    outline: 2px solid #6b46c1;
+    outline-offset: -2px;
+}
+
+/* ── 7. FOOTER ───────────────────────────────────── */
+.remediationDialog .sapMDialogFooter {
+    background-color: #f8f7fc !important;
+    border-top: 1px solid #e0e0e0 !important;
+    padding: 12px 16px !important;
+}
+
+/* ── 8. PRIMARY BUTTON (Schedule Remediation) — Purple ── */
+.remediationPrimaryBtn.sapMBtn .sapMBtnInner {
+    background-color: #6b46c1 !important;
+    border-color: #6b46c1 !important;
+    border-radius: 6px !important;
+    box-shadow: 0 2px 4px rgba(107, 70, 193, 0.25) !important;
+}
+
+.remediationPrimaryBtn.sapMBtn .sapMBtnInner .sapMBtnText,
+.remediationPrimaryBtn.sapMBtn .sapMBtnInner .sapMBtnIcon {
+    color: #ffffff !important;
+}
+
+.remediationPrimaryBtn.sapMBtn:hover .sapMBtnInner {
+    background-color: #5539a3 !important;
+    border-color: #5539a3 !important;
+}
+
+.remediationPrimaryBtn.sapMBtn:active .sapMBtnInner {
+    background-color: #442d85 !important;
+}
+
+/* ── 9. CLOSE BUTTON (Footer) — Subtle Purple ─────── */
+.remediationDialog .sapMDialogFooter .sapMBtn[type="Default"] .sapMBtnInner {
+    background-color: #ffffff !important;
+    border: 1px solid #d1d5db !important;
+    color: #4b5563 !important;
+    border-radius: 6px !important;
+}
+
+.remediationDialog .sapMDialogFooter .sapMBtn[type="Default"]:hover .sapMBtnInner {
+    background-color: #f3f4f6 !important;
+    border-color: #9ca3af !important;
+}
+
+.remediationDialog .sapMDialogFooter .sapMBtn[type="Default"]:active .sapMBtnInner {
+    background-color: #e5e7eb !important;
+}
+
+/* ── 10. LABEL STYLING ───────────────────────────── */
+.remediationDialog .sapMLabelBold {
+    font-size: 12px;
+    letter-spacing: 0.03em;
+    color: #6a6a6a;
+    text-transform: uppercase;
+}
+
+/* Close Button in Footer - Purple theme */
+.remediationDialog .sapMDialogBeginButton .sapMBtnInner {
+    background-color: #f3f4f6 !important;
+    border-color: #d1d5db !important;
+    color: #374151 !important;
+}
+
+.remediationDialog .sapMDialogBeginButton .sapMBtnInner:hover {
+    background-color: #e5e7eb !important;
+}
+
+
+/* mindsprint logo */
+.mindsprintLogo {
+    border-radius: 4px;
+    /* Optional: subtle shadow */
+    /* box-shadow: 0 2px 6px rgba(0,0,0,0.1); */
+}
+
+/* Base card style */
+.featureCard {
+    background-color: #ffffff;
+    border-radius: 12px;
+    padding: 24px;
+    width: 280px;
+    min-height: 160px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    cursor: pointer;
+    border-top: 4px solid transparent;
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+    box-sizing: border-box;
+}
+
+/* Hover effect */
+.featureCard:hover {
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+    transform: translateY(-2px);
+}
+
+/* Active / click feedback */
+.featureCard:active {
+    transform: translateY(0px);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* Colored top borders */
+.purpleBorder {
+    border-top-color: #6a1b9a;
+}
+
+.orangeBorder {
+    border-top-color: #e65100;
+}
+
+.greenBorder {
+    border-top-color: #2e7d32;
+}
+
+
+

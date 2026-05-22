@@ -1,0 +1,160 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+
+    <Dialog
+        id="startRemediationDialog"
+        type="Standard"
+        contentWidth="480px"
+        contentHeight="auto"
+        draggable="true"
+        class="remediationDialog">
+
+        <!-- ═══ HEADER ═══ -->
+        <customHeader>
+            <Bar class="remediationDialogHeader">
+                <contentLeft>
+                    <!--<core:Icon
+                        src="sap-icon://project-definition-triangle"
+                        color="white"
+                        size="1.2rem"
+                        class="sapUiTinyMarginEnd"/>-->
+                    <Title
+                        text="Start Remediation Project"
+                        level="H2"
+                        titleStyle="H5"
+                        class="remediationDialogTitle"/>
+                </contentLeft>
+                <contentRight>
+                    <Button
+                        icon="sap-icon://decline"
+                        type="Transparent"
+                        class="remediationCloseBtn"
+                        press="onCloseStartRemediationDialog"/>
+                </contentRight>
+            </Bar>
+        </customHeader>
+
+        <!-- ═══ BODY ═══ -->
+        <VBox class="sapUiMediumMarginBeginEnd sapUiSmallMarginTopBottom" renderType="Bare">
+
+            <!-- No. of Developers -->
+           <!-- <VBox class="sapUiSmallMarginBottom" renderType="Bare">
+                <Label
+                    text="No. of Developers"
+                    required="true"
+                    design="Bold"
+                    class="sapUiTinyMarginBottom"/>
+                <HBox alignItems="Center" renderType="Bare">
+                    <Slider
+                        id="devSlider"
+                        min="0"
+                        max="20"
+                        step="1"
+                        value="13"
+                        showAdvancedTooltip="false"
+                        liveChange="onDevSliderLiveChange"
+                        width="100%"
+                        class="sapUiSmallMarginEnd"/>
+                    <Text
+                        id="devCountText"
+                        text="13"
+                        class="remediationDevBadge"/>
+                </HBox>
+            </VBox>-->
+
+            <!-- Divider -->
+            <core:HTML content="&lt;hr style='border:none;border-top:1px solid #e0e0e0;margin:0 0 12px 0'/&gt;"/>
+
+            <!-- Date Row -->
+            <HBox renderType="Bare" class="sapUiSmallMarginBottom">
+                <VBox class="sapUiSmallMarginEnd" renderType="Bare" width="200px">
+                    <Label
+                        text="Date of Creation"
+                        required="true"
+                        labelFor="dateOfCreationPicker"
+                        design="Bold"
+                        class="sapUiTinyMarginBottom"/>
+                    <DatePicker
+                        id="dateOfCreationPicker"
+                        value="{dialogModel>/dateOfCreation}"
+                        valueFormat="yyyy-MM-dd"
+                        displayFormat="dd-MM-yyyy"
+                        placeholder="DD-MM-YYYY"
+                        width="100%"/>
+                </VBox>
+                <VBox renderType="Bare" width="200px">
+                    <Label
+                        text="Target Date"
+                        required="true"
+                        labelFor="targetDatePicker"
+                        design="Bold"
+                        class="sapUiTinyMarginBottom"/>
+                    <DatePicker
+                        id="targetDatePicker"
+                        value="{dialogModel>/targetDate}"
+                        valueFormat="yyyy-MM-dd"
+                        displayFormat="dd-MM-yyyy"
+                        placeholder="DD-MM-YYYY"
+                        width="100%"/>
+                </VBox>
+            </HBox>
+
+            <!-- Package -->
+            <VBox class="sapUiSmallMarginBottom" renderType="Bare">
+                <Label
+                    text="Package"
+                     required="true"
+                    labelFor="packageComboBox"
+                    design="Bold"
+                    class="sapUiTinyMarginBottom"/>
+                <MultiComboBox
+                    id="packageComboBox"
+                    width="100%"
+                    placeholder="Select a package"
+                    selectionChange="onPackageSelectionChange"
+                    items="{localModel>/PackageData}">
+                    <core:Item key="{localModel>Packages}" text="{localModel>Packages}"/>
+                </MultiComboBox>
+            </VBox>
+
+             <VBox class="sapUiSmallMarginBottom" renderType="Bare">
+                <Label
+                    text="Transport Request"
+                     required="true"
+                    labelFor="transportComboBox"
+                    design="Bold"
+                    class="sapUiTinyMarginBottom"/>
+                <ComboBox
+                    id="transportComboBox"
+                    width="100%"
+                    placeholder="Select a transport request"
+                    selectionChange="onTransportSelectionChange"
+                    items="{localModel>/TransportData}">
+                    <core:Item key="{localModel>TranspReq}" text="{localModel>TranspReq}" additionalText="{localModel>Description}"/>
+                </ComboBox>
+            </VBox>
+
+         <!-- ═══ FOOTER ═══ -->
+        
+
+        </VBox>
+
+       <beginButton>
+            <Button
+                text="Close"
+                type="Default"
+                icon="sap-icon://decline"
+                press="onCloseStartRemediationDialog"/>
+        </beginButton>
+        <endButton>
+            <Button
+                text="Schedule Remediation"
+                type="Emphasized"
+                icon="sap-icon://accept"
+                class="remediationPrimaryBtn"
+                press="onScheduleRemediation"/>
+        </endButton>
+    </Dialog>
+
+</core:FragmentDefinition>

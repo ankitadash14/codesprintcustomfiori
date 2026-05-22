@@ -1,0 +1,27 @@
+sap.ui.define([], function () {
+  "use strict";
+ 
+  return {
+ 
+    priorityState: function (sPriority) {
+      switch (sPriority) {
+        case "H": return "Error";
+        case "M": return "Warning";
+        case "L": return "Success";
+        default: return "None";
+      }
+    },
+ 
+    progressState: function (iProgress) {
+      if (iProgress >= 70) {
+        return "Success";
+      } else if (iProgress >= 40) {
+        return "Warning";
+      }
+      return "Error";
+    }
+
+     
+ 
+  };
+});

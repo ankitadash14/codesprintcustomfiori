@@ -1,0 +1,114 @@
+<mvc:View controllerName="com.mindsprint.codesprint.controller.Main"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:f="sap.f"
+    xmlns:core="sap.ui.core"
+    displayBlock="true"
+    height="100%">
+    
+    <f:DynamicPage headerExpanded="true" fitContent="true">
+        <f:content>
+            <VBox class="sapUiSmallMargin">
+                
+                <HBox justifyContent="SpaceBetween" alignItems="Center" width="100%">
+                    
+                    <VBox>
+                        <HBox alignItems="Center">
+                            <!--<Avatar src="sap-icon://flash-lite" displaySize="XS" backgroundColor="Accent7" class="sapUiTinyMarginEnd" />-->
+                          
+                                <Image 
+                                    src="https://images.ctfassets.net/uwkplyxdi6z8/1MqHFJi4I98ekoPzWtegoV/248fb0a4a944cbaaec3db58b544cf5a1/image.png" 
+                                    width="40px" 
+                                    height="auto" 
+                                    class="sapUiTinyMarginEnd mindsprintLogo"
+                                    alt="Mindsprint Logo"/>
+                            <Title text="CodeSprint" titleStyle="H3" />
+                        </HBox>
+                        <Text text="Accelerate your ECC to S/4HANA conversion journey" class="sapUiTinyMarginTop" />
+                    </VBox>
+                    <!--<Button text="Configure" type="Emphasized" icon="sap-icon://action-settings" press="onconfigure"/>-->
+                    <HBox>
+                        <Button text="Start Scan"  class="sapUiTinyMarginEnd" type="Emphasized" icon="sap-icon://play" press=".onStartScan" width="140px"/>
+                        <Button text="Remediate"  class="sapUiTinyMarginEnd" type="Emphasized"  press="openStartRemediationDialog" width="140px"/>
+                        <Button text="Scan History" class="sapUiTinyMarginEnd" type=""  press="showScanHistory" width="100px"/>
+                    </HBox>
+                </HBox>
+
+                <VBox alignItems="Center" justifyContent="Center" class="sapUiLargeMarginTop">
+
+                <HBox justifyContent="Center" class="sapUiMediumMarginBottom">
+        
+    </HBox>
+                    
+                    <Avatar src="sap-icon://flash-lite" displaySize="XL" backgroundColor="Accent7" class="sapUiMediumMarginBottom" />
+                    <Title text="Ready to Sprint" titleStyle="H2" />
+                    <Text text="Click 'Start Scan' to analyze your ECC custom code for S/4HANA compatibility" class="sapUiSmallMarginBottom" />
+
+                    <HBox justifyContent="Center" wrap="Wrap" class="sapUiLargeMarginTop">
+                        
+                    <!---<VBox class="featureCard purpleBorder sapUiMediumMarginEnd">
+                            <core:Icon src="sap-icon://accept" color="#6a1b9a" size="2rem" class="sapUiSmallMarginBottom" />
+                            <Title text="Code Analysis" level="H4" />
+                            <Text text="Scans all custom objects and identifies compatibility issues" />
+                        </VBox>
+
+                        <VBox class="featureCard orangeBorder sapUiMediumMarginEnd">
+                            <core:Icon src="sap-icon://warning2" color="#e65100" size="2rem" class="sapUiSmallMarginBottom" />
+                            <Title text="Priority Assessment" level="H4" />
+                            <Text text="Categorizes issues by impact and urgency" />
+                        </VBox>
+
+                     
+                        <VBox class="featureCard greenBorder" 
+                        press="onDetailedReportsPress" cursor="pointer" onclick="this.getParent().getParent().fireEvent('press')">
+                            
+                            <core:Icon src="sap-icon://download" color="#2e7d32" size="2rem" class="sapUiSmallMarginBottom" />
+                            <Title text="Detailed Reports" level="H4" />
+                            <Text text="Generates Excel reports and email summaries" />
+                        </VBox>-->  
+                           
+                           <!-- Card 1: Code Analysis -->
+    <FlexBox id="codeAnalysisCard"
+             class="featureCard purpleBorder sapUiMediumMarginEnd"
+             direction="Column"
+             alignItems="Start"
+             justifyContent="Start"
+             ariaLabelledBy="codeAnalysisTitle">
+        <core:Icon src="sap-icon://accept" color="#6a1b9a" size="2rem" class="sapUiSmallMarginBottom" />
+        <Title id="codeAnalysisTitle" text="Code Analysis" level="H4" class="sapUiTinyMarginBottom" />
+        <Text text="Scans all custom objects and identifies compatibility issues" />
+    </FlexBox>
+
+    <!-- Card 2: Priority Assessment -->
+    <FlexBox id="priorityCard"
+             class="featureCard orangeBorder sapUiMediumMarginEnd"
+             direction="Column"
+             alignItems="Start"
+             justifyContent="Start"
+             ariaLabelledBy="priorityTitle">
+        <core:Icon src="sap-icon://warning2" color="#e65100" size="2rem" class="sapUiSmallMarginBottom" />
+        <Title id="priorityTitle" text="Priority Assessment" level="H4" class="sapUiTinyMarginBottom" />
+        <Text text="Categorizes issues by impact and urgency" />
+    </FlexBox>
+
+    <!-- Card 3: Detailed Reports -->
+    <FlexBox id="reportsCard"
+             class="featureCard greenBorder"
+             direction="Column"
+             alignItems="Start"
+             justifyContent="Start"
+             ariaLabelledBy="reportsTitle">
+        <core:Icon src="sap-icon://download" color="#2e7d32" size="2rem" class="sapUiSmallMarginBottom" />
+        <Title id="reportsTitle" text="Detailed Reports" level="H4" class="sapUiTinyMarginBottom" />
+        <Text text="Generates Excel reports and email summaries" />
+    </FlexBox>
+
+    
+    
+
+                    </HBox>
+                </VBox>
+            </VBox>
+        </f:content>
+    </f:DynamicPage>
+</mvc:View>

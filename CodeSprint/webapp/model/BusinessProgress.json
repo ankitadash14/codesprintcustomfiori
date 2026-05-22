@@ -1,0 +1,82 @@
+{
+  "summary": {
+    "avgProgress": 53,
+    "resolved": 1145,
+    "inProgress": 578,
+    "pending": 311
+  },
+  "lines": [
+    {
+      "name": "Finance",
+      "priority": "H",
+      "progress": 73,
+      "resolved": 312,
+      "inProgress": 78,
+      "pending": 35,
+      "total": 425
+    },
+    {
+      "name": "Materials",
+      "priority": "H",
+      "progress": 60,
+      "resolved": 221,
+      "inProgress": 95,
+      "pending": 52,
+      "total": 368
+    },
+    {
+      "name": "Sales",
+      "priority": "M",
+      "progress": 60,
+      "resolved": 187,
+      "inProgress": 82,
+      "pending": 43,
+      "total": 312
+    },
+    {
+      "name": "Controlling",
+      "priority": "M",
+      "progress": 34,
+      "resolved": 98,
+      "inProgress": 124,
+      "pending": 67,
+      "total": 289
+    },
+    {
+      "name": "Human",
+      "priority": "L",
+      "progress": 72,
+      "resolved": 142,
+      "inProgress": 38,
+      "pending": 18,
+      "total": 198
+    },
+    {
+      "name": "Production",
+      "priority": "M",
+      "progress": 43,
+      "resolved": 67,
+      "inProgress": 61,
+      "pending": 28,
+      "total": 156
+    },
+    {
+      "name": "Quality",
+      "priority": "L",
+      "progress": 33,
+      "resolved": 28,
+      "inProgress": 35,
+      "pending": 23,
+      "total": 86
+    },
+    {
+      "name": "Others",
+      "priority": "L",
+      "progress": 45,
+      "resolved": 90,
+      "inProgress": 65,
+      "pending": 45,
+      "total": 200
+    }
+  ]
+}
